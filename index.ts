@@ -42,7 +42,7 @@ export default function createPlugin(nextpress: PluginContext) {
 
 	return {
 		async onActivate() {
-			nextpress.log.info("Post Callout Banner v1.0.0 activated");
+			nextpress.log.info("Post Callout Banner v1.1.0 activated");
 		},
 
 		async onDeactivate() {
@@ -69,12 +69,12 @@ export default function createPlugin(nextpress: PluginContext) {
 					postId,
 					title,
 					excerptPreview: rawExcerpt.slice(0, maxChars),
-					version: "1.0.0",
+					version: "1.1.0",
 					recordedAt: Date.now(),
 				};
 				await nextpress.storage.set(`post:${postId}`, record);
 				await nextpress.storage.set("last-published", record);
-				await nextpress.events.emit("banner.recorded", { postId, version: "1.0.0" });
+				await nextpress.events.emit("banner.recorded", { postId, version: "1.1.0" });
 			},
 		},
 
@@ -101,7 +101,7 @@ export default function createPlugin(nextpress: PluginContext) {
 				const bannerHtml = template
 					.replace(/\{\{heading\}\}/g, escapeHtml(heading))
 					.replace(/\{\{tone\}\}/g, escapeHtml(tone))
-					.replace(/\{\{version\}\}/g, "1.0.0");
+					.replace(/\{\{version\}\}/g, "1.1.0");
 
 				if (html.includes("<main")) {
 					return html.replace("<main", `${bannerHtml}\n<main`);

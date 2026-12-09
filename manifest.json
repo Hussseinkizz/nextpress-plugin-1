@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "post-callout-banner",
   "name": "Post Callout Banner",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Displays a customizable callout banner on published posts and records publish metrics in plugin storage.",
   "author": {
     "name": "Hussseinkizz",
@@ -20,6 +20,10 @@
       {
         "scope": "posts:read",
         "reason": "Reads post title and excerpt when a post is published to record publish stats."
+      },
+      {
+        "scope": "pages:read",
+        "reason": "Reads published pages to enrich the banner context in v1.1.0."
       }
     ],
     "network": {
