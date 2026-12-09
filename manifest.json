@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "slug": "post-callout-banner",
+  "name": "Post Callout Banner",
+  "version": "1.0.0",
+  "description": "Displays a customizable callout banner on published posts and records publish metrics in plugin storage.",
+  "author": {
+    "name": "Hussseinkizz",
+    "url": "https://github.com/Hussseinkizz"
+  },
+  "requiresNextpress": ">=1.0.0",
+  "entry": "index.ts",
+  "runsWhen": "rendering",
+  "hooks": {
+    "actions": ["post.published"],
+    "filters": ["content.render"]
+  },
+  "capabilities": {
+    "resources": [
+      {
+        "scope": "posts:read",
+        "reason": "Reads post title and excerpt when a post is published to record publish stats."
+      }
+    ],
+    "network": {
+      "enabled": false,
+      "domains": [],
+      "reason": ""
+    },
+    "fs": {
+      "enabled": false,
+      "reason": ""
+    }
+  },
+  "assets": ["banner.txt"],
+  "settings": {
+    "heading": {
+      "type": "string",
+      "label": "Banner heading",
+      "description": "Short headline shown at the top of published posts.",
+      "default": "Editor's Note",
+      "required": true,
+      "min": 1,
+      "max": 120
+    },
+    "tone": {
+      "type": "enum",
+      "label": "Banner tone",
+      "description": "Visual tone applied to the callout banner.",
+      "options": ["info", "tip", "announcement"],
+      "default": "info"
+    },
+    "showOnPages": {
+      "type": "boolean",
+      "label": "Show on pages too",
+      "description": "Also display the callout banner on standard pages.",
+      "default": false
+    },
+    "maxPreviewChars": {
+      "type": "number",
+      "label": "Stored excerpt length",
+      "description": "Maximum excerpt characters stored when a post is published.",
+      "default": 120,
+      "min": 20,
+      "max": 500,
+      "integer": true
+    },
+    "webhookSigningSecret": {
+      "type": "secret",
+      "label": "Optional signing secret",
+      "description": "Stored securely and never returned to the browser after saving."
+    }
+  }
+}

@@ -1,0 +1,1 @@
+<aside data-np-plugin="post-callout-banner" data-tone="{{tone}}" data-version="{{version}}" style="margin:0.75rem 1rem;padding:0.75rem 1rem;border-left:3px solid currentColor;font-size:0.9rem;"><strong>{{heading}}</strong> <span>(v{{version}})</span></aside>
